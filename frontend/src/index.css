@@ -86,10 +86,83 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
 .detalle { margin-top: 10px; font-size: 0.85rem; color: #555; }
 .detalle summary { cursor: pointer; color: #4c6ef5; }
 .detalle dl { margin: 8px 0 0; display: grid; gap: 4px; }
-.detalle dl div { display: grid; grid-template-columns: 95px 1fr; gap: 8px; }
+.detalle dl div { display: grid; grid-template-columns: 125px 1fr; gap: 8px; }
 .detalle dt { font-weight: 600; color: #333; }
 .detalle dd { margin: 0; word-break: break-word; }
 .caja-mensaje { position: sticky; bottom: 0; background: #f5f6f8; padding-top: 8px; }
 .contador.excedido { color: #b42318; font-weight: 600; }
 .separador { flex: 1; }
 .chip:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Informe visual del agente: rojo = quejas, verde = fortalezas, azul = plan, amarillo = avisos */
+.rojo { color: #d64545; }
+.verde { color: #2f9e5b; }
+.azul { color: #364fc7; }
+.gris { color: #8a8f98; }
+.burbuja.agente.con-informe { padding: 18px 20px; }
+.informe h3 { margin: 0 0 10px; font-size: 1rem; }
+.inf-encabezado { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.inf-encabezado h2 { margin: 0; font-size: 1.3rem; }
+.inf-sub { color: #888; font-size: 0.85rem; }
+.inf-resumen { background: #eef1ff; border-left: 4px solid #4c6ef5; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+.inf-resumen strong { color: #364fc7; font-size: 0.85rem; }
+.inf-resumen p { margin: 4px 0 0; font-size: 1rem; line-height: 1.5; }
+.inf-sentimiento { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; margin: 6px 0; }
+.inf-sent-etiqueta { font-weight: 600; font-size: 0.9rem; min-width: 150px; }
+.inf-barra { grid-column: -2 / -1; display: flex; height: 28px; border-radius: 8px; overflow: hidden; background: #eee; }
+.inf-barra div { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 0.85rem; }
+.inf-avisos { margin: 12px 0; display: grid; gap: 6px; }
+.inf-avisos div { background: #fff8e1; color: #8a6100; border-radius: 8px; padding: 6px 12px; font-size: 0.88rem; }
+.inf-seccion { margin-top: 20px; }
+.inf-aspectos-cabecera { display: flex; justify-content: space-between; align-items: baseline; }
+.inf-aspectos-cabecera span { font-size: 0.8rem; }
+.inf-aspecto { display: grid; grid-template-columns: 170px 1fr 1fr; align-items: center; gap: 0; padding: 5px 6px; border-radius: 6px; }
+.inf-aspecto.foco { background: #fff8e1; }
+.inf-aspecto-nombre { font-weight: 600; font-size: 0.92rem; }
+.inf-insignia { margin-left: 6px; background: #ffe066; color: #6b4e00; border-radius: 999px; padding: 1px 7px; font-size: 0.7rem; font-weight: 600; }
+.inf-lado { display: flex; align-items: center; gap: 6px; height: 18px; }
+.inf-lado.izquierda { justify-content: flex-end; border-right: 2px solid #ccc; padding-right: 0; }
+.inf-lado.derecha { justify-content: flex-start; }
+.inf-tira { height: 16px; min-width: 0; }
+.inf-tira.queja { background: #d64545; border-radius: 4px 0 0 4px; }
+.inf-tira.elogio { background: #2f9e5b; border-radius: 0 4px 4px 0; }
+.inf-lado .num { font-weight: 700; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.inf-sin-datos { grid-column: 2 / 4; color: #999; font-style: italic; font-size: 0.85rem; }
+.inf-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+.inf-columnas.uno { grid-template-columns: 1fr; }
+.inf-hallazgo { border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.inf-hallazgo.queja { background: #fdf0f0; border-left: 4px solid #d64545; }
+.inf-hallazgo.elogio { background: #eefaf2; border-left: 4px solid #2f9e5b; }
+.inf-hallazgo-cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.inf-contador { font-size: 0.75rem; background: #fff; border-radius: 999px; padding: 1px 8px; color: #555; }
+.inf-hallazgo q { display: block; font-style: italic; color: #444; font-size: 0.88rem; margin: 3px 0; }
+.inf-hallazgo q::before { content: '«'; } .inf-hallazgo q::after { content: '»'; }
+.inf-accion { display: grid; grid-template-columns: 34px 1fr; gap: 10px; background: #f4f6ff; border-left: 4px solid #4c6ef5; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.inf-numero { width: 28px; height: 28px; border-radius: 50%; background: #4c6ef5; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.inf-accion-aspecto { font-weight: 700; color: #364fc7; }
+.inf-accion p { margin: 4px 0; line-height: 1.45; }
+.inf-accion details { font-size: 0.85rem; color: #666; }
+.inf-accion summary { cursor: pointer; color: #4c6ef5; }
+.inf-veredicto { border-radius: 8px; padding: 10px 14px; font-weight: 600; margin-bottom: 12px; }
+.inf-veredicto.gana { background: #eefaf2; color: #1e7a3d; }
+.inf-veredicto.pierde { background: #fdf0f0; color: #b42318; }
+.inf-veredicto.parejo { background: #f1f3f5; color: #444; }
+.inf-tabla td, .inf-tabla th { padding: 7px 8px; }
+.inf-tabla tr.foco { background: #fff8e1; }
+.inf-medalla { border-radius: 999px; padding: 2px 9px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.inf-medalla.verde { background: #eefaf2; }
+.inf-medalla.rojo { background: #fdf0f0; }
+.inf-medalla.gris { background: #f1f3f5; }
+.inf-parcial { background: #fff4e6; color: #8a4b00; border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+.opciones-ambiguo p { margin: 0 0 8px; }
+.opcion { display: flex; align-items: center; gap: 10px; text-align: left; border: 2px solid #dbe4ff; background: #fff; border-radius: 10px; padding: 10px 14px; cursor: pointer; font: inherit; min-width: 220px; }
+.opcion:hover:not(:disabled) { border-color: #4c6ef5; background: #f4f6ff; }
+.opcion:disabled { opacity: 0.6; cursor: default; }
+.opcion small { display: block; color: #777; }
+.opcion-numero { width: 26px; height: 26px; border-radius: 50%; background: #4c6ef5; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+.burbuja.progreso div { margin: 3px 0; font-size: 0.9rem; }
+.burbuja.progreso .hecho { color: #2f9e5b; }
+.burbuja.progreso .actual { color: #364fc7; font-weight: 600; }
+.burbuja.progreso .pendiente { color: #aaa; }
+.icono-error { float: left; margin-right: 8px; font-size: 1.1rem; }
+@media (max-width: 640px) { .inf-aspecto { grid-template-columns: 110px 1fr 1fr; } .inf-sent-etiqueta { min-width: 0; } }
