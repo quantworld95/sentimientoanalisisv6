@@ -94,7 +94,8 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
 .separador { flex: 1; }
 .chip:disabled { opacity: 0.5; cursor: not-allowed; }
 
-/* Informe visual del agente: rojo = quejas, verde = fortalezas, azul = plan, amarillo = avisos */
+/* Informe visual del agente (InformeAgente.jsx)
+   rojo = quejas · verde = fortalezas · azul = plan · amarillo = avisos */
 .rojo { color: #d64545; }
 .verde { color: #2f9e5b; }
 .azul { color: #364fc7; }
