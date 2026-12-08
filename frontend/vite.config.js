@@ -10,6 +10,8 @@ export default defineConfig({
         target: 'http://127.0.0.1:8000',
         rewrite: (ruta) => ruta.replace(/^\/api/, ''),
       },
+      // Agente «Analista de reputación» del proyecto final (API en :8001)
+      '/agente': { target: 'http://127.0.0.1:8001' },
     },
   },
 })

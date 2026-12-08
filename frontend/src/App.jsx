@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { obtenerEstado } from './api'
+import { obtenerEstado, obtenerEstadoAgente } from './api'
 import AnalisisTexto from './components/AnalisisTexto'
 import AnalisisArchivo from './components/AnalisisArchivo'
 import Restaurantes from './components/Restaurantes'
 import Metricas from './components/Metricas'
+import Agente from './components/Agente'
 
 // Pestañas de la aplicación
 const PESTANAS = [
@@ -11,15 +12,18 @@ const PESTANAS = [
   { id: 'texto', nombre: 'Analizar reseña', componente: AnalisisTexto },
   { id: 'archivo', nombre: 'Subir archivo', componente: AnalisisArchivo },
   { id: 'metricas', nombre: 'Métricas del modelo', componente: Metricas },
+  { id: 'agente', nombre: 'Agente', componente: Agente },
 ]
 
 export default function App() {
   const [activa, setActiva] = useState('texto')
   const [estado, setEstado] = useState(null)
+  const [estadoAgente, setEstadoAgente] = useState(null)
 
   // Al abrir la app, consulta /health para saber si la API responde y qué modelo usa
   useEffect(() => {
     obtenerEstado().then(setEstado).catch(() => setEstado({ status: 'error' }))
+    obtenerEstadoAgente().then(setEstadoAgente).catch(() => setEstadoAgente({ status: 'error' }))
   }, [])
 
   // Componente de la pestaña seleccionada
@@ -30,7 +34,7 @@ export default function App() {
       <header>
         <h1>Análisis de sentimiento de reseñas</h1>
         <p className="subtitulo">Restaurantes de Lima · negativo, neutro o positivo</p>
-        <EstadoApi estado={estado} />
+        <EstadoApi estado={estado} /> <EstadoAgente estado={estadoAgente} />
       </header>
 
       <nav className="pestanas">
@@ -57,4 +61,11 @@ function EstadoApi({ estado }) {
       API conectada · modelo {estado.modelo === 'demo' ? 'de prueba' : 'entrenado'}
     </span>
   )
+}
+
+// Indicador del agente (proyecto final): ¿responde :8001?
+function EstadoAgente({ estado }) {
+  if (!estado) return <span className="estado">Agente: conectando…</span>
+  if (estado.status !== 'ok') return <span className="estado error">Agente sin conexión</span>
+  return <span className="estado ok">Agente conectado</span>
 }

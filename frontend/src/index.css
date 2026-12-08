@@ -62,3 +62,34 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
 .tarjeta.restaurante p { margin: 4px 0; }
 .tarjeta.resena { border-left: 4px solid #ccc; padding: 12px 16px; margin-top: 10px; }
 .tarjeta.resena p { margin: 4px 0; }
+
+/* Pestaña «Agente» (proyecto final) */
+.agente .tarjeta:first-child { margin-top: 0; }
+.chat { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.burbuja { padding: 12px 16px; border-radius: 12px; max-width: 100%; overflow-x: auto; }
+.burbuja.dueno { align-self: flex-end; max-width: 75%; background: #4c6ef5; color: #fff; border-bottom-right-radius: 4px; white-space: pre-wrap; }
+.burbuja.agente { align-self: flex-start; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-bottom-left-radius: 4px; width: 100%; }
+.burbuja.agente.error { border-left: 4px solid #b42318; background: #fff6f5; }
+.burbuja.agente.parcial { border-left: 4px solid #f59f00; }
+.burbuja.progreso { color: #555; width: auto; }
+.girando { display: inline-block; animation: girar 1s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.markdown h1 { font-size: 1.25rem; margin: 0 0 8px; }
+.markdown h2 { font-size: 1.05rem; margin: 16px 0 6px; }
+.markdown p { margin: 6px 0; }
+.markdown blockquote { margin: 6px 0; padding: 6px 12px; background: #fff8e1; color: #8a6100; border-radius: 6px; }
+.markdown blockquote p { margin: 0; }
+.markdown ol, .markdown ul { padding-left: 22px; margin: 6px 0; }
+.markdown li { margin-bottom: 6px; }
+.markdown table { margin-top: 6px; }
+.opciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.detalle { margin-top: 10px; font-size: 0.85rem; color: #555; }
+.detalle summary { cursor: pointer; color: #4c6ef5; }
+.detalle dl { margin: 8px 0 0; display: grid; gap: 4px; }
+.detalle dl div { display: grid; grid-template-columns: 95px 1fr; gap: 8px; }
+.detalle dt { font-weight: 600; color: #333; }
+.detalle dd { margin: 0; word-break: break-word; }
+.caja-mensaje { position: sticky; bottom: 0; background: #f5f6f8; padding-top: 8px; }
+.contador.excedido { color: #b42318; font-weight: 600; }
+.separador { flex: 1; }
+.chip:disabled { opacity: 0.5; cursor: not-allowed; }

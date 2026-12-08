@@ -38,3 +38,14 @@ export function obtenerRestaurantes(buscar = '', distrito = '') {
 }
 export const obtenerDistritos = () => fetch('/api/restaurantes/distritos').then(procesar)
 export const obtenerRestaurante = (id) => fetch(`/api/restaurantes/${id}`).then(procesar)
+
+// Agente «Analista de reputación» (proyecto final): el proxy de Vite redirige /agente a :8001
+export function consultarAgente(consulta) {
+  return fetch('/agente', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(consulta),
+  }).then(procesar)
+}
+export const obtenerEjecuciones = (ultimas = 20) => fetch(`/agente/ejecuciones?ultimas=${ultimas}`).then(procesar)
+export const obtenerEstadoAgente = () => fetch('/agente/salud').then(procesar)
