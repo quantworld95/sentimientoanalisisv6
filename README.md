@@ -54,7 +54,7 @@ Prepara el dataset (limpieza, etiquetas, balanceo y split 80/20), aplica el NLP 
 
 Ambos se regeneran con el comando y no se suben a git. **Hay que entrenar antes de levantar la API**; si no, la API usa un modelo de prueba.
 
-Los hiperparámetros se buscan en el notebook (`notebooks/eda_y_experimentos.ipynb`, secciones 2.6 y 3.2) y `src/models/train.py` los usa como constantes (`C`, `ALPHA`, `MIN_DF`, `MAX_DF`).
+Los hiperparámetros se buscan en el notebook (`notebooks/eda_y_experimentos.ipynb`, secciones 2.6 y 3.1) y `src/models/train.py` los usa como constantes (`C`, `ALPHA`, `MIN_DF`, `MAX_DF`).
 
 ## Levantar el sistema
 

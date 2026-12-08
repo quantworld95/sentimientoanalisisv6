@@ -53,13 +53,13 @@ Implementado en `src/nlp/preprocess.py`. El modelo guardado aplica esta cadena c
 | Stop words | Lista de NLTK en español, **sin** quitar: no, ni, sin, nada, nunca, tampoco, muy, poco, mucho, más, pero | Sin «no», «no me gustó» quedaría como «gustó». «pero» marca el contraste típico de las neutras |
 | Stemming | SnowballStemmer en español. También se implementó lematización con spaCy y se comparó en el notebook (sección 2.4) | Se eligió stemming: F1 similar y mucho más rápido, necesario para reentrenar |
 | N-gramas | Unigramas frente a unigramas + bigramas (sección 2.5) | Se eligió **uni + bigramas**. Capturan «no_gust» o «muy_buen». Van unidos con `_` |
-| TF-IDF | `min_df=1`, `max_df=1.0`, sin tope de vocabulario (261 180 términos). `ngram_range=(1, 1)` porque los bigramas ya vienen armados | Fue la configuración de mayor F1-macro en validación cruzada (sección 2.6) |
+| TF-IDF | `min_df=1`, `max_df=1.0`, `max_features=200 000` (el vocabulario completo tiene 261 180 términos). `ngram_range=(1, 1)` porque los bigramas ya vienen armados | Fue la configuración de mayor F1-macro en validación cruzada (0,7026, sección 2.6), aunque por poco: usar todos los términos da 0,7021 y la diferencia cae dentro de la desviación entre folds (≈0,005) |
 
 ## 4. Modelos y resultados
 
 Se compararon **Naive Bayes multinomial** y **regresión logística**, los dos sobre el mismo TF-IDF (`src/models/classify.py` y `src/models/train.py`).
 
-Los hiperparámetros se buscaron con **GridSearchCV de 5 folds** y F1-macro (notebook, sección 3.2). Ganadores: `alpha = 1.0` (Naive Bayes) y `C = 0.5` (regresión logística, `max_iter = 1000`). Esos valores quedan fijos en el entrenamiento; el notebook no se vuelve a ejecutar para producir el modelo.
+Los hiperparámetros se buscaron con **GridSearchCV de 5 folds** y F1-macro (notebook, sección 3.1), cada modelo por separado. Ganadores: `alpha = 1.0` (Naive Bayes) y `C = 0.5` (regresión logística, `max_iter = 1000`). Recién con esas mejores versiones se comparan los modelos (sección 3.2): gana la regresión logística por el F1 macro promedio de los 5 folds. Esos valores quedan fijos; el modelo se entrena con las 48 000 reseñas y se evalúa una sola vez en las 12 000 de prueba. El notebook no se vuelve a ejecutar para producir el modelo.
 
 La línea base, en un test balanceado, es predecir siempre la misma clase: accuracy 0,333 y F1-macro 0,167.
 
@@ -68,8 +68,12 @@ La línea base, en un test balanceado, es predecir siempre la misma clase: accur
 | Modelo | Accuracy | F1-macro | F1 negativo | F1 neutro | F1 positivo |
 |---|---|---|---|---|---|
 | Línea base (clase fija) | 0,333 | 0,167 | – | – | – |
-| Naive Bayes | 0,697 | 0,694 | 0,758 | 0,568 | 0,756 |
-| **Regresión logística** (producción) | **0,708** | **0,705** | **0,772** | **0,580** | **0,762** |
+| Naive Bayes | 0,697 | 0,694 | 0,756 | 0,567 | 0,759 |
+| **Regresión logística** (producción) | **0,709** | **0,706** | **0,772** | **0,583** | **0,763** |
+
+Estas cifras son las de `src/models/train.py`, el mismo modelo que sirve la API en `/metrics`. La evaluación del notebook (sección 3.3) da 0,7087 de accuracy y 0,7056 de F1-macro: difiere en 4 reseñas bien clasificadas de 12 000 y no cambia ninguna conclusión.
+
+Estas cifras son las de `src/models/train.py`, el mismo modelo que sirve la API en `/metrics`. La evaluación del notebook (sección 3.3) da 0,7087 de accuracy y 0,7056 de F1-macro: difiere en 4 reseñas bien clasificadas de 12 000 y no cambia ninguna conclusión.
 
 **Modelo en producción: regresión logística.** Supera a Naive Bayes en accuracy, en F1-macro y en las tres clases, y queda más de 0,5 de F1-macro por encima de la línea base. Además entrega probabilidades por clase, que la aplicación muestra.
 
@@ -79,14 +83,14 @@ Cada fila suma 4 000, el tamaño de la clase en prueba.
 
 | Real ↓ / Predicha → | negativo | neutro | positivo |
 |---|---|---|---|
-| negativo | 3 157 | 678 | 165 |
-| neutro | 869 | 2 200 | 931 |
-| positivo | 150 | 713 | 3 137 |
+| negativo | 3 154 | 681 | 165 |
+| neutro | 866 | 2 219 | 915 |
+| positivo | 147 | 718 | 3 135 |
 
-### Errores (notebook, sección 3.5)
+### Errores (notebook, sección 3.4)
 
-- **El neutro es la clase difícil** (F1 0,580): de 4 000 reseñas neutras, el modelo acierta 2 200 y reparte el resto hacia negativo (869) y positivo (931). El texto de 3★ mezcla elogio y queja («rico pero caro»).
-- **Los extremos se separan bien.** Solo 165 negativas se predicen como positivas y 150 positivas como negativas.
+- **El neutro es la clase difícil** (F1 0,583): de 4 000 reseñas neutras, el modelo acierta 2 219 y reparte el resto hacia negativo (866) y positivo (915). El texto de 3★ mezcla elogio y queja («rico pero caro»).
+- **Los extremos se separan bien.** Solo 165 negativas se predicen como positivas y 147 positivas como negativas.
 - Errores típicos: ironía, reseñas que elogian la comida y critican el servicio, y estrellas que no coinciden con el texto (ruido de la etiqueta).
 
 ## 5. Arquitectura
@@ -127,12 +131,12 @@ El catálogo (`src/data/restaurantes.py`) no lista los 9 871 locales. Toma los q
 ## 6. Limitaciones y trabajo futuro
 
 - El modelo dice si la reseña es negativa, neutra o positiva. No dice **de qué** se queja el cliente. Un análisis por aspectos (comida, precio, atención) cubriría ese hueco.
-- El neutro sigue siendo la clase de menor F1 (0,580). Un modelo de lenguaje en español, por ejemplo BETO, es el candidato natural para subir ese número.
+- El neutro sigue siendo la clase de menor F1 (0,583). Un modelo de lenguaje en español, por ejemplo BETO, es el candidato natural para subir ese número.
 - La etiqueta sale de las estrellas. Cuando el texto y las estrellas no coinciden, el error es de la etiqueta, no solo del clasificador.
 
 ## 7. Conclusiones
 
-Con limpieza previa al split, stemming, unigramas y bigramas, y TF-IDF, la regresión logística llega a **0,708 de accuracy y 0,705 de F1-macro** en 12 000 reseñas balanceadas, por encima de Naive Bayes y de la línea base. El sistema distingue bien negativo de positivo. El error se concentra en el neutro, que es mixto por construcción de la etiqueta. El mismo pipeline queda servido por una API y una aplicación web, y se puede volver a entrenar con un solo comando.
+Con limpieza previa al split, stemming, unigramas y bigramas, y TF-IDF, la regresión logística llega a **0,709 de accuracy y 0,706 de F1-macro** en 12 000 reseñas balanceadas, por encima de Naive Bayes y de la línea base. El sistema distingue bien negativo de positivo. El error se concentra en el neutro, que es mixto por construcción de la etiqueta. El mismo pipeline queda servido por una API y una aplicación web, y se puede volver a entrenar con un solo comando.
 
 ## 8. Uso de inteligencia artificial
 

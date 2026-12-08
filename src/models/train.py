@@ -11,7 +11,7 @@ Uso:
     python -m src.models.train                  # desde el CSV crudo hasta el modelo
     python -m src.models.train --sin-preparar   # reutiliza data/processed (reentrenar rápido)
 
-La búsqueda de hiperparámetros se hace en el notebook (secciones 2.6 y 3.2);
+La búsqueda de hiperparámetros se hace en el notebook (secciones 2.6 y 3.1);
 aquí solo se entrena la versión final con los valores ganadores.
 """
 import argparse
@@ -38,11 +38,12 @@ RUTA_MODELO = DIR_MODELOS / "modelo.joblib"
 RUTA_METRICAS = DIR_MODELOS / "metricas.json"
 
 # Hiperparámetros ganadores (notebooks/eda_y_experimentos.ipynb)
-# TF-IDF, sección 2.6: configuración sin filtro (la de mayor Macro-F1 en validación cruzada)
+# TF-IDF, sección 2.6: sin filtro de frecuencia y con tope de 200 000 términos
+# (la configuración de mayor Macro-F1 en validación cruzada)
 MIN_DF = 1
 MAX_DF = 1.0
-MAX_FEATURES = None
-# Sección 3.2: GridSearchCV de 5 folds con f1_macro
+MAX_FEATURES = 200_000
+# Sección 3.1: GridSearchCV de 5 folds con f1_macro. La comparación entre modelos es la 3.2.
 C = 0.5          # regresión logística (modelo en producción)
 ALPHA = 1.0      # Naive Bayes (solo para la comparación)
 
